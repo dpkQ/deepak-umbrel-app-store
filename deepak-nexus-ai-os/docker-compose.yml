@@ -1,0 +1,34 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: deepak-nexus-ai-os_web_1
+      APP_PORT: 3000
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: ghcr.io/dpksh22-art/nexus-ai-os:latest
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      NODE_ENV: production
+      HOME: /tmp
+      APP_SEED: ${APP_SEED}
+      NEXUS_DATABASE_PATH: /app/data/nexus.db
+      BETTER_AUTH_URL: http://umbrel.local:8796
+      NEXUS_TRUSTED_ORIGINS: http://umbrel:8796,http://umbrel.local:8796,http://umbrel-1:8796,http://umbrel-1.tailcb02c4.ts.net:8796,http://100.111.166.3:8796,http://192.168.31.200:8796
+    # Secrets are derived deterministically from Umbrel's per-app APP_SEED.
+    # The one-time owner bootstrap token is written to data/bootstrap-token.
+    command:
+      - sh
+      - -c
+      - |
+        export BETTER_AUTH_SECRET=$$(node -e 'const c=require("crypto");process.stdout.write(c.createHash("sha256").update(process.env.APP_SEED+":auth").digest("hex"))')
+        export NEXUS_MASTER_KEY=$$(node -e 'const c=require("crypto");process.stdout.write(c.createHash("sha256").update(process.env.APP_SEED+":master").digest("base64"))')
+        export NEXUS_BOOTSTRAP_TOKEN=$$(node -e 'const c=require("crypto");process.stdout.write(c.createHash("sha256").update(process.env.APP_SEED+":bootstrap").digest("hex").slice(0,32))')
+        printf '%s\n' "$$NEXUS_BOOTSTRAP_TOKEN" > /app/data/bootstrap-token
+        exec npm run start:production
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data

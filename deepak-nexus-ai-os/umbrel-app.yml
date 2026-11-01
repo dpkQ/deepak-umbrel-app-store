@@ -1,0 +1,32 @@
+manifestVersion: 1
+id: deepak-nexus-ai-os
+name: NEXUS AI OS
+tagline: Self-hosted multi-model AI workspace and agent operating system
+icon: https://raw.githubusercontent.com/dpksh22-art/deepak-umbrel-app-store/main/deepak-nexus-ai-os/icon.svg
+category: ai
+version: "0.1.0"
+port: 8796
+description: >-
+  NEXUS is a self-hosted, multi-model AI workspace: encrypted provider
+  connections (OpenAI, Anthropic, Gemini, xAI, DeepSeek, Mistral, OpenRouter,
+  Ollama), streaming and side-by-side chat, persisted agent teams,
+  evidence-backed research, GitHub integration and budgets.
+
+
+  First run: open the app, choose Sign up, and enter the owner bootstrap token
+  printed by `sudo cat ~/umbrel/app-data/deepak-nexus-ai-os/data/bootstrap-token`.
+  Only one owner account can exist. Then add model API keys under Provider
+  Connections. Data (SQLite) lives in the app data directory.
+developer: Deepak Sahu
+website: https://github.com/dpksh22-art/Kiro/tree/feat/nexus-ai-os
+submitter: Deepak Sahu
+submission: https://github.com/dpksh22-art/deepak-umbrel-app-store
+repo: https://github.com/dpksh22-art/Kiro/tree/feat/nexus-ai-os
+support: https://github.com/dpksh22-art/Kiro/issues
+gallery: []
+releaseNotes: >-
+  Initial Umbrel package of NEXUS AI OS on port 8796.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
