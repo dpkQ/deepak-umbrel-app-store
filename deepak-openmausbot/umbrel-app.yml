@@ -1,0 +1,45 @@
+manifestVersion: 1
+id: deepak-openmausbot
+name: OpenMausBot
+tagline: Self-hosted Grok Bot alternative with a team of AI bots
+icon: https://raw.githubusercontent.com/dpksh22-art/deepak-umbrel-app-store/main/deepak-openmausbot/icon.svg
+category: ai
+version: "0.1.184"
+port: 8798
+description: >-
+  OpenMausBot (MausBot) is an open-source, self-hosted alternative to Grok Bot:
+  a chat app for your own team of AI bots.
+
+
+  This package runs the official published server image behind Caddy, then
+  Umbrel's app proxy on port 8798. The harness port 8799 stays inside the
+  container and is not published.
+
+
+  After install, generate a pairing code from the server and paste the link
+  into the MausBot desktop app under ＋ → Connect to a server (or Connect to
+  another computer). You can also open the pairing page in a browser.
+
+
+  The published image does not bake in engine CLIs. Sign in your models from
+  Settings → AI → Providers after you pair. A Cloud computer needs Boat; a
+  Local VM desktop needs extra Docker privileges that this package does not
+  enable by default.
+
+
+  Official docs: https://docs.openmausbot.com/docs/self-hosting
+developer: milind-soni
+website: https://github.com/milind-soni/OpenMausBot
+submitter: Deepak Sahu
+submission: https://github.com/dpksh22-art/deepak-umbrel-app-store
+repo: https://github.com/milind-soni/OpenMausBot
+support: https://github.com/milind-soni/OpenMausBot/issues
+gallery: []
+releaseNotes: >-
+  Initial Umbrel package of OpenMausBot v0.1.184 on port 8798, using the
+  official published image (no local build). Pair over Tailscale at
+  http://100.100.78.123:8798.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

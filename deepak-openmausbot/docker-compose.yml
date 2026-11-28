@@ -1,0 +1,63 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: deepak-openmausbot_caddy_1
+      APP_PORT: 80
+      PROXY_AUTH_ADD: "false"
+
+  # One-shot: the image runs as uid 1001 (maus); Umbrel creates the app-data
+  # dirs as root/umbrel, so hand them over before the server starts.
+  init-perms:
+    image: caddy:2.10.2@sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb
+    user: "0:0"
+    restart: "no"
+    entrypoint: ["sh", "-c", "mkdir -p /data /edge && chown -R 1001:1001 /data /edge"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/edge:/edge
+
+  omb:
+    # Official published image, pinned to v0.1.184. Digest filled in after pull.
+    image: ghcr.io/milind-soni/openmausbot:v0.1.184@sha256:e06e77444864442f3d4eb55a47c2c009d95135677edd609bbbf7c576f6e50596
+    restart: on-failure
+    depends_on:
+      init-perms:
+        condition: service_completed_successfully
+    stop_grace_period: 1m
+    init: true
+    shm_size: 512m
+    environment:
+      OMB_PORT: "8799"
+      OMB_WEBHOOK_PORT: "8800"
+      OMB_TUNNEL_SOCKET: /run/openmausbot/http.sock
+      OMB_WEBHOOK_SOCKET: /run/openmausbot/hooks.sock
+      OMB_SERVER_NAME: umbrel
+      OMB_PUBLIC_URL: http://100.100.78.123:8798
+      OMB_WEBHOOK_PUBLIC_URL: http://100.100.78.123:8798
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/edge:/run/openmausbot
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+  caddy:
+    image: caddy:2.10.2@sha256:c3d7ee5d2b11f9dc54f947f68a734c84e9c9666c92c88a7f30b9cba5da182adb
+    restart: on-failure
+    depends_on:
+      - omb
+    environment:
+      OMB_HTTPS_HOST: ""
+      OMB_BIND_ADDRESS: 127.0.0.1
+      OMB_TRUSTED_PROXY_CIDRS: ""
+    volumes:
+      - ${APP_DATA_DIR}/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${APP_DATA_DIR}/edge:/run/openmausbot
+      - ${APP_DATA_DIR}/caddy-data:/data
+      - ${APP_DATA_DIR}/caddy-config:/config
+
