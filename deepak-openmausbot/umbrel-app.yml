@@ -4,7 +4,7 @@ name: OpenMausBot
 tagline: Self-hosted Grok Bot alternative with a team of AI bots
 icon: https://raw.githubusercontent.com/dpksh22-art/deepak-umbrel-app-store/main/deepak-openmausbot/icon.svg
 category: ai
-version: "0.1.184"
+version: "0.1.190"
 port: 8798
 description: >-
   OpenMausBot (MausBot) is an open-source, self-hosted alternative to Grok Bot:
@@ -36,9 +36,13 @@ repo: https://github.com/milind-soni/OpenMausBot
 support: https://github.com/milind-soni/OpenMausBot/issues
 gallery: []
 releaseNotes: >-
-  Initial Umbrel package of OpenMausBot v0.1.184 on port 8798, using the
-  official published image (no local build). Pair over Tailscale at
-  http://100.100.78.123:8798.
+  Update to official OpenMausBot v0.1.190 on port 8798. Data and edge
+  volumes are unchanged, so chats, bots and memories stay on this device.
+
+  This release fixes a desktop-app bug (since 0.1.186) where the window
+  could open on a pairing screen on some computers, mostly Windows. It
+  also includes GLM, Cartesia, Composio Connect, and other improvements
+  from 0.1.186 and 0.1.187. You should not need to pair again.
 dependencies: []
 path: ""
 defaultUsername: ""
