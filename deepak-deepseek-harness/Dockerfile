@@ -1,9 +1,9 @@
 # DeepSeek Harness (dsh) web UI for Umbrel.
 # dsh itself listens on 127.0.0.1:3081; the bundled shim listens on 0.0.0.0:3080
 # for Umbrel's app_proxy and handles dsh's per-process launch token.
-FROM node:22-bookworm-slim
+FROM node:24-bookworm-slim
 
-ARG DSH_VERSION=0.2.0-rc.2
+ARG DSH_VERSION=0.2.2-rc.5
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates git bash ripgrep bubblewrap python3 procps curl less \

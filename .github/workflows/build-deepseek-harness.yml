@@ -11,7 +11,7 @@ on:
 
 env:
   IMAGE_NAME: deepseek-harness
-  IMAGE_TAG: "0.2.0-rc.2"
+  IMAGE_TAG: "0.2.2-rc.5"
 
 permissions:
   contents: read
