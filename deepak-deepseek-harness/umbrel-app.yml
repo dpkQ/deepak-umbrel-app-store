@@ -4,7 +4,7 @@ name: DeepSeek Harness
 tagline: DeepSeek agent harness (dsh) web UI - coding agent with tools and workspaces
 icon: https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/apps/desktop/resources/icon.png
 category: ai
-version: "0.2.0-rc.2"
+version: "0.2.2-rc.5"
 port: 8792
 description: >-
   DeepSeek Harness (dsh) is DeepSeek's open-source agent harness: a Cordis
@@ -12,7 +12,7 @@ description: >-
   sessions, workspaces and a browser UI.
 
 
-  This Umbrel package runs `dsh web` from @deepseek-ai/dsh 0.2.0-rc.2 in the
+  This Umbrel package runs `dsh web` from @deepseek-ai/dsh 0.2.2-rc.5 in the
   prebuilt community image ghcr.io/dpksh22-art/deepseek-harness. dsh only
   listens on loopback and protects its UI with a random per-launch token; a
   small bundled proxy exposes it to Umbrel's app proxy and signs the browser in
@@ -40,9 +40,9 @@ support: https://github.com/deepseek-ai/deepseek-harness/issues
 gallery:
   - https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/apps/desktop/resources/icon.png
 releaseNotes: >-
-  Initial Umbrel package: dsh 0.2.0-rc.2 web UI on port 8792 with automatic
-  sign-in behind Umbrel login, persistent home/workspace, and optional API keys
-  from data/secrets/dsh.env.
+  Updated dsh from 0.2.0-rc.2 to 0.2.2-rc.5 (npm latest). Image now runs on
+  Node 24 (required by dsh 0.2.2). Existing data/home, data/workspace and
+  data/secrets are kept as-is.
 dependencies: []
 path: ""
 defaultUsername: ""

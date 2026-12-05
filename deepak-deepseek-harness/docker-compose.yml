@@ -8,7 +8,7 @@ services:
 
   web:
     # Prebuilt image (GitHub Actions -> GHCR); Umbrel cannot use `build:`.
-    image: ghcr.io/dpksh22-art/deepseek-harness:0.2.0-rc.2@sha256:a165aafea9841fdd30e02671556a511e679d7cbe2a98e46ebba63050cd3c68a6
+    image: ghcr.io/dpksh22-art/deepseek-harness:0.2.2-rc.5@sha256:04c35f3d54ad933c43683c883c399c3c030b6b00b17fbfdd29019a1065e0b51a
     # Starts as root to fix volume ownership, then drops to uid 1000 (node).
     user: "0:0"
     init: true
