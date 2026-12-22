@@ -1,0 +1,58 @@
+version: "3.7"
+services:
+  app_proxy:
+    environment:
+      APP_HOST: deepak-teldrive_web_1
+      APP_PORT: 8080
+  db:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: on-failure
+    stop_grace_period: 60s
+    environment:
+      POSTGRES_DB: teldrive
+      POSTGRES_USER: teldrive
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql
+      - ${APP_DATA_DIR}/data/keys:/keys
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        if [ ! -e /keys/config.yaml ]; then
+          if [ -e /var/lib/postgresql/18/docker/PG_VERSION ]; then
+            echo 'Missing TelDrive configuration; restore keys from backup.' >&2
+            exit 1
+          fi
+          random_key() { head -c 32 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=\n'; }
+          password=$$(random_key)
+          signing=$$(random_key)
+          data=$$(random_key)
+          [ "$${#password}" = 43 ] && [ "$${#signing}" = 43 ] && [ "$${#data}" = 43 ] || exit 1
+          printf 'database:\n  url: "postgres://teldrive:%s@deepak-teldrive_db_1:5432/teldrive?sslmode=disable"\nsecurity:\n  signing-key: "%s"\n  data-key: "%s"\n' "$$password" "$$signing" "$$data" > /keys/config.tmp
+          mv /keys/config.tmp /keys/config.yaml
+        fi
+        chown 65532:65532 /keys /keys/config.yaml
+        chmod 700 /keys
+        chmod 600 /keys/config.yaml
+        POSTGRES_PASSWORD=$$(sed -n 's|.*postgres://teldrive:\([^@]*\)@.*|\1|p' /keys/config.yaml)
+        [ -n "$$POSTGRES_PASSWORD" ] || exit 1
+        export POSTGRES_PASSWORD
+        exec docker-entrypoint.sh postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "teldrive", "-d", "teldrive"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  web:
+    image: ghcr.io/tgdrive/teldrive:2.0.20@sha256:057d78173c484e73bb2163223ad2afceb1c77693845e43cae04c56bed46fa2f3
+    command: ["run", "--config", "/keys/config.yaml"]
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TELDRIVE_HTTP_ADDRESS: "0.0.0.0:8080"
+    volumes:
+      - ${APP_DATA_DIR}/data/keys:/keys:ro
+    security_opt:
+      - no-new-privileges:true

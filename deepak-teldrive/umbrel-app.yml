@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: deepak-teldrive
+name: Telegram Drive
+tagline: Browse and store files in Telegram with TelDrive
+category: files
+version: "2.0.20"
+port: 8799
+icon: https://raw.githubusercontent.com/dpkQ/deepak-umbrel-app-store/main/deepak-teldrive/icon.svg
+description: >-
+  TelDrive is an independent Telegram client with a web file manager. Sign in with Telegram inside the app. Keep Umbrel login enabled and use a trusted connection. Anyone with app access could start a Telegram login.
+
+
+  Back up the PostgreSQL database and the private data/keys directory together before uninstalling. Telegram alone is not a backup. This package provides the web app, not an SMB mount in Umbrel Files. It is separate from TeleDrive.space.
+developer: tgdrive
+website: https://github.com/tgdrive/teldrive
+submitter: Deepak Sahu
+submission: https://github.com/dpkQ/deepak-umbrel-app-store
+repo: https://github.com/tgdrive/teldrive
+support: https://github.com/dpkQ/deepak-umbrel-app-store/issues
+gallery: []
+releaseNotes: Initial package with private PostgreSQL, per-installation secrets and Umbrel authentication.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
