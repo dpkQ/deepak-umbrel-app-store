@@ -1,0 +1,16 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: deepak-telegram-smb_web_1
+      APP_PORT: 8080
+  web:
+    image: python:3.13-alpine3.23@sha256:bf88c40985006a79ca25458159a4da1dffc457f9ae234e948b2d6df56ca5ebd2
+    restart: on-failure
+    stop_grace_period: 90s
+    cap_add: [SYS_ADMIN]
+    devices: ["/dev/fuse:/dev/fuse:rw"]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ${APP_DATA_DIR}/hooks:/opt/bridge:ro
+      - ${APP_DATA_DIR}/data:/state
+    command: ["sh", "/opt/bridge/start.sh"]

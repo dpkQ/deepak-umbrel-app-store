@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: deepak-telegram-smb
+name: Telegram SMB
+tagline: Connect Telegram Drive to Umbrel Files over private SMB
+category: files
+version: "0.1.0"
+port: 8801
+icon: https://raw.githubusercontent.com/dpkQ/deepak-umbrel-app-store/main/deepak-teldrive/icon.svg
+description: >-
+  Experimental bridge for Deepak Telegram Drive. Requires /dev/fuse and SYS_ADMIN. No SMB port published to the LAN. Use the app over a trusted connection to enter a dedicated TelDrive API key and a new share password. Then add the displayed address under Files > Network devices. The address may change after container recreation. Keep Umbrel login enabled.
+
+
+  The Telegram share is writable. Changes and deletions affect TelDrive. Credentials and pending uploads are stored locally. Wait for uploads and verify them in TelDrive before stopping or removing this app. Not a backup. Requires internet on startup for signed Alpine packages and verified tgdrive/rclone.
+developer: Deepak Sahu
+website: https://github.com/dpkQ/deepak-umbrel-app-store
+submitter: Deepak Sahu
+submission: https://github.com/dpkQ/deepak-umbrel-app-store
+repo: https://github.com/dpkQ/deepak-umbrel-app-store
+support: https://github.com/dpkQ/deepak-umbrel-app-store/issues
+gallery: []
+releaseNotes: Private TelDrive FUSE mount with host-only SMB access and a local setup page.
+dependencies: [deepak-teldrive]
+path: ""
+defaultUsername: ""
+defaultPassword: ""
