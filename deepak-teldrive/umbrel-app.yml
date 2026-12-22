@@ -3,7 +3,7 @@ id: deepak-teldrive
 name: Telegram Drive
 tagline: Browse and store files in Telegram with TelDrive
 category: files
-version: "2.0.20"
+version: "2.0.20-patch.1"
 port: 8799
 icon: https://raw.githubusercontent.com/dpkQ/deepak-umbrel-app-store/main/deepak-teldrive/icon.svg
 description: >-
@@ -18,7 +18,7 @@ submission: https://github.com/dpkQ/deepak-umbrel-app-store
 repo: https://github.com/tgdrive/teldrive
 support: https://github.com/dpkQ/deepak-umbrel-app-store/issues
 gallery: []
-releaseNotes: Initial package with private PostgreSQL, per-installation secrets and Umbrel authentication.
+releaseNotes: Fix PostgreSQL 18 startup permissions while keeping keys and database contents private.
 dependencies: []
 path: ""
 defaultUsername: ""
