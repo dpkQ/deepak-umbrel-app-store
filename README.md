@@ -8,6 +8,7 @@ https://github.com/dpksh22-art/deepak-umbrel-app-store
 
 | App | Id | Notes |
 | --- | --- | --- |
+| Telegram Drive | `deepak-teldrive` | TelDrive web UI + PostgreSQL · port 8799 · not an SMB mount |
 | Blender | `deepak-blender` | linuxserver/blender 4.4.3 (HTTP) |
 | Brave | `deepak-brave` | linuxserver/brave (Selkies) · port 8791 |
 | OmniRoute | `deepak-omniroute` | diegosouzapw/omniroute 3.8.50 · port 20129 |
